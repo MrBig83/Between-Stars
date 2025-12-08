@@ -31,10 +31,13 @@ namespace Between_Stars.Utils
                 switch (val)
                 {
                     case "1":
+
                         await CallOpenAI(session); 
                         break;
                     case "2":
+                        Console.Clear();
                         running = false;
+
                         break;
                 }
             }

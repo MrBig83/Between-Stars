@@ -17,9 +17,25 @@
     "SecurityLevel": "High",
     "Position": { "X": 20, "Y": 25, "Z": 18 },
     "Inventory": [
-      { "CommodityId": 1, "Stock": 33, "MaxStock": 45, "PriceFactor": 0.95 },
-      { "CommodityId": 3, "Stock": 10, "MaxStock": 20, "PriceFactor": 1.2 },
-      { "CommodityId": 9, "Stock": 12, "MaxStock": 50, "PriceFactor": 1.1 }
+      {
+        "CommodityId": 1,
+        "Stock": 33,
+        "MaxStock": 45,
+        "PriceFactor": 0.95
+      },
+      {
+        "CommodityId": 3,
+        "Stock": 10,
+        "MaxStock": 20,
+        "PriceFactor": 1.2
+      },
+      { "$ref": "#" },
+      {
+        "CommodityId": 9,
+        "Stock": 12,
+        "MaxStock": 50,
+        "PriceFactor": 1.1
+      }
     ],
     "ConnectedBodies": [1, 3, 4]
   },

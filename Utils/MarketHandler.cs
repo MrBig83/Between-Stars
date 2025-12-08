@@ -327,7 +327,8 @@ namespace Between_Stars.Utils
                     Console.WriteLine($"{commodity.Name}: {item.Stock}/{item.MaxStock} i lager – Pris: {pris:F0} cr");
                 }
             }
-
+            Console.WriteLine("Tryck på valfri knapp för att gå vidare...");
+            Console.ReadKey();
         }
 
 
