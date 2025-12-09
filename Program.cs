@@ -59,6 +59,12 @@ namespace Between_Stars
           
             Console.WriteLine("Nya i lasten:");
             loggedInPlayer.Cargo.ToList().ForEach(c => Console.WriteLine($"{c.Amount}st {c.Name}"));
+            double PlayerTotalCargo = 0;
+            foreach (var item in loggedInPlayer.Cargo)
+            {
+                PlayerTotalCargo += (item.Amount * item.Volume);
+            }
+            loggedInPlayer.CurrentCargo = PlayerTotalCargo;
 
             var sessionData = new SessionData
             {

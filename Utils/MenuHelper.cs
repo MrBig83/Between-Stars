@@ -109,7 +109,7 @@ namespace Between_Stars.Utils
 
 
 
-                        if (session.LoggedInPlayer.Cargo[0].Name != null)
+                        if (session.LoggedInPlayer.Cargo != null)
                         {
                             foreach (var item in session.LoggedInPlayer.Cargo)
                             {

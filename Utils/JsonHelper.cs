@@ -69,7 +69,8 @@ namespace Between_Stars.Utils
             File.WriteAllText(celestialBodyFilePath, json);
         }
 
-        public static void SaveMissions(List<Mission> missions)
+        //public static void SaveMissions(List<Mission> missions)
+        public static void SaveMissions(SessionData session)
         {
             string missionFilePath = Path.Combine("Data", "missions.json");
             var options = new JsonSerializerOptions
@@ -77,7 +78,7 @@ namespace Between_Stars.Utils
                 WriteIndented = true
             };
 
-            string json = JsonSerializer.Serialize(missions, options);
+            string json = JsonSerializer.Serialize(session.Missions, options);
             File.WriteAllText(missionFilePath, json);
         }
     }

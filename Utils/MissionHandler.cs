@@ -34,7 +34,7 @@ namespace Between_Stars.Utils
                 Reward_reputation = cleanReply.Reward_reputation,
                 Status = "Active"
             });
-            JsonHelper.SaveMissions(session.Missions);
+            JsonHelper.SaveMissions(session);
         }
 
         public static void ShowMissions(SessionData session)
@@ -90,23 +90,29 @@ namespace Between_Stars.Utils
                 {
                     // Dra av varorna
                     cargoItem.Amount -= mission.Amount;
+                    session.LoggedInPlayer.CurrentCargo -= (cargoItem.Amount * cargoItem.Volume);
                     if (cargoItem.Amount == 0)
                     {
                         session.LoggedInPlayer.Cargo.Remove(cargoItem);
                     }
-
+                    double cargoVolume = 0;
+                    foreach (var item in session.LoggedInPlayer.Cargo)
+                    {
+                        cargoVolume = cargoVolume + item.Amount * item.Volume;
+                    }
+                    session.LoggedInPlayer.CurrentCargo = cargoVolume;
                     // Ge belöning
                     session.LoggedInPlayer.Credits += mission.Reward_cr;
                     session.LoggedInPlayer.Reputation += mission.Reward_reputation;
-                    mission.Status = "Done";
-
+                    mission.Status = "Completed";
                     session.LoggedInPlayer.MissionId.Remove(mission.MissionId);
                     
-                    mission.Status = "Completed";
+                    
                     
                     Console.WriteLine($"{mission.Title} levererat!");
                     Console.WriteLine($"+{mission.Reward_cr} cr | +{mission.Reward_reputation} rykte");
                     MarketHandler.SaveGame(session);
+                    JsonHelper.SaveMissions(session);
                 }
                 else
                 {
