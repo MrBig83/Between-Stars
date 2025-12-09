@@ -15,49 +15,50 @@ namespace Between_Stars.Utils
         public static async Task ShowMainMenu(SessionData session)
         {
             bool gameRunning = true;
-            while(gameRunning)
+            while (gameRunning)
             {
 
-            
-            Console.Clear();
-            Console.WriteLine("\n" +
-                "-- HUVUDMENY --\n");
-            Console.WriteLine("1. Fortsätt"); 
-            Console.WriteLine("2. Skapa ny karaktär");
-            Console.WriteLine("3. Visa alla karaktärer & status\n");
 
-            Console.WriteLine("9. Avsluta");
+                Console.Clear();
+                Console.WriteLine("\n" +
+                    "-- HUVUDMENY --\n");
+                Console.WriteLine("1. Fortsätt");
+                Console.WriteLine("2. Skapa ny karaktär");
+                Console.WriteLine("3. Visa alla karaktärer & status\n");
 
-            string menuChoice = Console.ReadLine();
+                Console.WriteLine("9. Avsluta");
 
-            switch (menuChoice)
-            {
-                case "1":
-                    Console.Clear();
-                    if(session.LoggedInPlayer.CurrentLocationId == 0)
-                    {
-                        //Här ska vi visa rymd- / resemenyn
-                    }
-                    else
-                    {
-                        await HangarMenu(session);
-                    }
-                    break;
-                case "2":
-                    Console.Clear();
-                    break;
-                case "3":
-                    Console.Clear();
-                    break;
-                case "9":
-                    gameRunning =  false;
-                    break;
-                default:
-                    Console.WriteLine("Vänligen ange ett korrekt menyalternativ");
-                    break;
+                string menuChoice = Console.ReadLine();
 
-            }
-            
+                switch (menuChoice)
+                {
+                    case "1":
+                        Console.Clear();
+                        if (session.LoggedInPlayer.CurrentLocationId == 0)
+                        {
+                            //Här ska vi visa rymd- / resemenyn
+                            Console.WriteLine("Nu är vi i rymden och visar en relevant meny");
+                        }
+                        else
+                        {
+                            await HangarMenu(session);
+                        }
+                        break;
+                    case "2":
+                        Console.Clear();
+                        break;
+                    case "3":
+                        Console.Clear();
+                        break;
+                    case "9":
+                        gameRunning = false;
+                        break;
+                    default:
+                        Console.WriteLine("Vänligen ange ett korrekt menyalternativ");
+                        break;
+
+                }
+
             }
         }
 
@@ -72,13 +73,13 @@ namespace Between_Stars.Utils
                 //Console.WriteLine($"Du befinner dig i din hangar på " +
                 //$"{currentStation.Name}");
                 Console.WriteLine("\n" +
-                "-- HangarMeny --\n");
+                $"-- HangarMeny -- ({currentStation.Name})\n");
                 Console.WriteLine("1. Kontrollera nyheter");
                 Console.WriteLine("2. Visa Skeppstatus");
                 Console.WriteLine("3. Besök handelskammaren");
                 Console.WriteLine("4. Uppdragslog");
-                Console.WriteLine("5. Slutför uppdrag");
-                Console.WriteLine("6. Leta efter uppdrag");
+                Console.WriteLine("5. Slutför uppdrag - TA BORT");
+                Console.WriteLine("6. Leta efter uppdrag - TA BORT");
                 Console.WriteLine("7. Köp marknadsanalys");
                 Console.WriteLine("8. Lämna stationen");
                 Console.WriteLine("9. Avsluta");
@@ -102,21 +103,22 @@ namespace Between_Stars.Utils
 
                         Console.WriteLine($"Ditt skepp: {session.Ships.FirstOrDefault(s => s.ShipId == session.LoggedInPlayer.ShipId).Name}\n" +
                             $"Nuvarande bränslenivå: {session.LoggedInPlayer.CurrentFuel}/{session.LoggedInPlayer.FuelCapacity}\n" +
-                            $"Nuvarande lastmängd: {cargoVolume}/{session.LoggedInPlayer.CargoCapacity}\n");
+                            $"Nuvarande lastmängd: {cargoVolume}/{session.LoggedInPlayer.CargoCapacity}\n" +
+                            $"Ekonomi: {session.LoggedInPlayer.Credits}cr på kontot.");
                         int index = 1;
-                        
-                       
 
-                        if(session.LoggedInPlayer.Cargo[0].Name != null)
+
+
+                        if (session.LoggedInPlayer.Cargo[0].Name != null)
                         {
                             foreach (var item in session.LoggedInPlayer.Cargo)
                             {
                                 Console.WriteLine($"{index++}. {item.Name} - {item.Amount} st ({session.Commodities.FirstOrDefault(c => c.Name == item.Name).Volume * item.Amount} m³)");
                             }
-                        } 
+                        }
 
 
-                            break;
+                        break;
                     case "3":
                         Console.Clear();
                         await TradeMenu(session);
@@ -125,13 +127,14 @@ namespace Between_Stars.Utils
                         break;
                     case "4":
                         Console.Clear();
-                        MissionHandler.ShowMissions(session);
-                        //MarketHandler.BuyCommodity(session);
+                        MissionMenu(session);
+                        //MissionHandler.ShowMissions(session);
+
 
                         break;
                     case "5":
                         Console.Clear();
-                        MissionHandler.CompleteMission(session);
+                        //MissionHandler.CompleteMission(session);
                         //Console.WriteLine($"Marknaden på {currentStation.Name}:\n");
                         //MarketHandler.SellCommodity(session);
 
@@ -169,7 +172,7 @@ namespace Between_Stars.Utils
                         break;
 
                 }
-                
+
             }
         }
         public static async Task TradeMenu(SessionData session)
@@ -183,7 +186,7 @@ namespace Between_Stars.Utils
 
             string tradeMenuInput = Console.ReadLine().ToLower();
 
-            switch(tradeMenuInput)
+            switch (tradeMenuInput)
             {
                 case "1":
                     Console.Clear();
@@ -195,13 +198,56 @@ namespace Between_Stars.Utils
                     MarketHandler.SellCommodity(session);
                     break;
                 default:
+                    Console.Clear();
                     break;
-
             }
-                
+        }
+        public static async Task MissionMenu(SessionData session)
+        {
+            bool showMissionMenu = true;
+            while (showMissionMenu)
+            {
+            
+                var currentStation = session.CelestialBodies.First(s => s.Id == session.LoggedInPlayer.CurrentLocationId);
+                Console.WriteLine("-- Uppdragslogg --\n");
+                Console.WriteLine("1. Visa aktiva uppdrag");
+                Console.WriteLine("2. Leta efter uppdrag");
+                Console.WriteLine("3. Slutför uppdrag");
+                Console.WriteLine("9. Tillbaka till hangaren");
 
+                string tradeMenuInput = Console.ReadLine().ToLower();
+
+                switch (tradeMenuInput)
+                {
+                    case "1":
+                        Console.Clear();
+                        MissionHandler.ShowMissions(session);
+                        Console.WriteLine("Tryck på valfri knapp för att återgå till hangarmenyn");
+                        Console.ReadKey();
+                        Console.Clear();
+                        //await HangarMenu(session);
+                        //MarketHandler.BuyCommodity(session);
+                        break;
+                    case "2":
+                        Console.Clear();
+                        Console.WriteLine($"Du besöker pubben...\n");
+                        await APIHandler.VisaMeny(session);
+                        break;
+                    case "3":
+                        Console.Clear();
+                        MissionHandler.CompleteMission(session);
+                        break;
+                    case "9":
+                        Console.Clear();
+                        showMissionMenu = false;
+                        break;
+                    default:
+                        Console.Clear();
+                        break;
+                }
+            }
         }
 
-      
+
     }
 }

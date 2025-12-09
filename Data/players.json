@@ -7,17 +7,14 @@
     "ShipId": 1,
     "Tier": 1,
     "CargoCapacity": 5,
-    "CurrentCargo": 2,
+    "CurrentCargo": 0,
     "FuelCapacity": 5,
     "CurrentFuel": 5,
     "ShieldLevel": 1,
     "EngineLevel": 1,
     "Cargo": [
       {
-        "Name": "Titanium",
-        "Amount": 2,
-        "Acronym": "Tit",
-        "Volume": 1
+
       }
     ],
     "CurrentLocationId": 1,
