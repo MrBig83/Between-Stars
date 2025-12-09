@@ -104,12 +104,19 @@ namespace Between_Stars.Utils
                             $"Nuvarande bränslenivå: {session.LoggedInPlayer.CurrentFuel}/{session.LoggedInPlayer.FuelCapacity}\n" +
                             $"Nuvarande lastmängd: {cargoVolume}/{session.LoggedInPlayer.CargoCapacity}\n");
                         int index = 1;
-                        foreach (var item in session.LoggedInPlayer.Cargo)
-                        {
-                            Console.WriteLine($"{index++}. {item.Name} - {item.Amount} st ({session.Commodities.FirstOrDefault(c => c.Name == item.Name).Volume * item.Amount} m³)");
-                        }
+                        
+                       
 
-                        break;
+                        if(session.LoggedInPlayer.Cargo[0].Name != null)
+                        {
+                            foreach (var item in session.LoggedInPlayer.Cargo)
+                            {
+                                Console.WriteLine($"{index++}. {item.Name} - {item.Amount} st ({session.Commodities.FirstOrDefault(c => c.Name == item.Name).Volume * item.Amount} m³)");
+                            }
+                        } 
+
+
+                            break;
                     case "3":
                         Console.Clear();
                         await TradeMenu(session);
