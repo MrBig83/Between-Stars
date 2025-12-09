@@ -25,19 +25,23 @@ namespace Between_Stars.Utils
             bool running = true;
             while (running)
             {
-                Console.WriteLine("1. Prata med AI");
-                Console.WriteLine("2. Avsluta");
+                Console.Clear();
+                Console.WriteLine("\n" +
+                    "-- Uppdragstavla --\n");
+                Console.WriteLine("1. Leta efter intressanta uppdrag");
+                Console.WriteLine("9. Lämna uppdragstavlan");
                 string val = Console.ReadLine();
                 switch (val)
                 {
                     case "1":
-
                         await CallOpenAI(session); 
                         break;
-                    case "2":
+                    case "9":
                         Console.Clear();
                         running = false;
-
+                        break;
+                    default:
+                        Console.WriteLine("Vänligen ange ett korrekt menyalternativ");
                         break;
                 }
             }

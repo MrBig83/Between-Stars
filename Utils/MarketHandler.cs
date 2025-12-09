@@ -188,7 +188,7 @@ namespace Between_Stars.Utils
             
         }
 
-        public static void SellCommodity(SessionData session)
+        async public static Task SellCommodity(SessionData session)
         {
             if (session.LoggedInPlayer.Cargo.Count != 0)
             {
@@ -207,49 +207,57 @@ namespace Between_Stars.Utils
                 var localCommodity = currentStation.Inventory.FirstOrDefault(c => c.CommodityId == foundCommodity.Id);
 
                 //Commodity localCommodity = 
-
-                Console.Write($"Hur många {selected.Name} vill du sälja? ");
-                if (!int.TryParse(Console.ReadLine(), out int antal) || antal < 1)
+                if(localCommodity != null)
                 {
-                    Console.WriteLine("Felaktigt antal.");
-                    return;
-                }
-                //var localCommodity = 
-                //session.LoggedInPlayer.CurrentLocationId
 
-                //currentStation.Inventory[index];
+                    Console.Write($"Hur många {selected.Name} vill du sälja? ");
+                    if (!int.TryParse(Console.ReadLine(), out int antal) || antal < 1)
+                    {
+                        Console.WriteLine("Felaktigt antal.");
+                        return;
+                    }
+                    //var localCommodity = 
+                    //session.LoggedInPlayer.CurrentLocationId
+
+                    //currentStation.Inventory[index];
 
 
-                double totalPris = antal * (foundCommodity.BasePrice * localCommodity.PriceFactor);
-                double totalVolym = antal * foundCommodity.Volume;
+                    double totalPris = antal * (foundCommodity.BasePrice * localCommodity.PriceFactor);
+                    double totalVolym = antal * foundCommodity.Volume;
 
-                session.LoggedInPlayer.Credits += totalPris;
-                session.LoggedInPlayer.CurrentCargo -= totalVolym;
+                    session.LoggedInPlayer.Credits += totalPris;
+                    session.LoggedInPlayer.CurrentCargo -= totalVolym;
 
-                // Hitta rätt cargo-item
-                var item = session.LoggedInPlayer.Cargo.FirstOrDefault(c => c.Name == selected.Name);
+                    // Hitta rätt cargo-item
+                    var item = session.LoggedInPlayer.Cargo.FirstOrDefault(c => c.Name == selected.Name);
 
-                // Kontrollera att spelaren har tillräckligt många
-                if (item != null && item.Amount >= antal)
+                    // Kontrollera att spelaren har tillräckligt många
+                    if (item != null && item.Amount >= antal)
+                    {
+                        item.Amount -= antal;
+                        if (item.Amount <= 0)
+                            session.LoggedInPlayer.Cargo.Remove(item);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Du har inte tillräckligt många av den varan i lasten.");
+                    }
+
+
+                    Console.WriteLine($"Du Sålde {antal} {selected.Name} för {totalPris} cr!");
+                    Console.WriteLine($"Kvar: {session.LoggedInPlayer.Credits} cr, Last: {session.LoggedInPlayer.CurrentCargo}/{session.LoggedInPlayer.CargoCapacity} m³");
+
+                    SaveGame(session);
+
+
+
+                    //JsonHelper.SavePlayers(session.LoggedInPlayer);
+                } else
                 {
-                    item.Amount -= antal;
-                    if (item.Amount <= 0)
-                        session.LoggedInPlayer.Cargo.Remove(item);
+                    Console.Clear();
+                    Console.WriteLine("Handlaren är inte intresserad av denna varan...");
+                    await MenuHelper.TradeMenu(session);
                 }
-                else
-                {
-                    Console.WriteLine("Du har inte tillräckligt många av den varan i lasten.");
-                }
-
-
-                Console.WriteLine($"Du Sålde {antal} {selected.Name} för {totalPris} cr!");
-                Console.WriteLine($"Kvar: {session.LoggedInPlayer.Credits} cr, Last: {session.LoggedInPlayer.CurrentCargo}/{session.LoggedInPlayer.CargoCapacity} m³");
-
-                SaveGame(session);
-
-
-
-                //JsonHelper.SavePlayers(session.LoggedInPlayer);
             }
             else
             {

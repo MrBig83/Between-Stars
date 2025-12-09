@@ -91,11 +91,14 @@ namespace Between_Stars.Utils
                     // Dra av varorna
                     cargoItem.Amount -= mission.Amount;
                     if (cargoItem.Amount == 0)
+                    {
                         session.LoggedInPlayer.Cargo.Remove(cargoItem);
+                    }
 
                     // Ge belöning
                     session.LoggedInPlayer.Credits += mission.Reward_cr;
                     session.LoggedInPlayer.Reputation += mission.Reward_reputation;
+                    mission.Status = "Done";
 
                     session.LoggedInPlayer.MissionId.Remove(mission.MissionId);
                     
